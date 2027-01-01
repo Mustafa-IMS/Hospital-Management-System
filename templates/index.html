@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MediCare{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">Dashboard</h3>
+
+<p class="text-muted">
+    Welcome to the Hospital Management System.
+    Manage hospital activities from one place.
+</p>
+
+<!-- STATISTICS -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card stat-card shadow-sm">
+            <h6 class="text-muted">Total Patients</h6>
+            <div class="stat-number text-primary">
+                {{ total_patients }}
+            </div>
+            <a href="{{ url_for('patients') }}">
+                View Patients
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card stat-card shadow-sm">
+            <h6 class="text-muted">Total Doctors</h6>
+            <div class="stat-number text-success">
+                {{ total_doctors }}
+            </div>
+            <a href="{{ url_for('doctors') }}">
+                View Doctors
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card stat-card shadow-sm">
+            <h6 class="text-muted">Total Appointments</h6>
+            <div class="stat-number text-warning">
+                {{ total_appointments }}
+            </div>
+            <a href="{{ url_for('appointments') }}">
+                View Appointments
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- UPCOMING APPOINTMENTS -->
+<div class="table-container shadow-sm">
+
+    <h5 class="mb-3">Upcoming Appointments</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for appointment in upcoming %}
+
+                <tr>
+                    <td>{{ appointment.patient_name }}</td>
+                    <td>{{ appointment.doctor_name }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>
+                        <span class="badge bg-success">
+                            {{ appointment.status }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        No appointments available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

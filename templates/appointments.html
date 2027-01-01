@@ -1,0 +1,200 @@
+
+{% extends "base.html" %}
+
+{% block title %}Appointments - MediCare{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h3>Appointment Management</h3>
+
+    <button class="btn btn-warning"
+            data-bs-toggle="modal"
+            data-bs-target="#appointmentModal">
+        + Book Appointment
+    </button>
+
+</div>
+
+<!-- BOOK APPOINTMENT MODAL -->
+
+<div class="modal fade" id="appointmentModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <form method="POST"
+                  action="{{ url_for('add_appointment') }}">
+
+                <div class="modal-header">
+                    <h5>Book New Appointment</h5>
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <label class="form-label">Select Patient</label>
+
+                    <select name="patient_id"
+                            class="form-select mb-3" required>
+
+                        <option value="">Select Patient</option>
+
+                        {% for patient in patients %}
+
+                        <option value="{{ patient.id }}">
+                            {{ patient.name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label class="form-label">Select Doctor</label>
+
+                    <select name="doctor_id"
+                            class="form-select mb-3" required>
+
+                        <option value="">Select Doctor</option>
+
+                        {% for doctor in doctors %}
+
+                        <option value="{{ doctor.id }}">
+                            {{ doctor.name }} - {{ doctor.specialization }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label class="form-label">Appointment Date</label>
+
+                    <input type="date" name="appointment_date"
+                           class="form-control mb-3" required>
+
+                    <label class="form-label">Appointment Time</label>
+
+                    <input type="time" name="appointment_time"
+                           class="form-control mb-3" required>
+
+                    <label class="form-label">Reason</label>
+
+                    <textarea name="reason"
+                              class="form-control"
+                              required></textarea>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-warning">
+                        Book Appointment
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- APPOINTMENT TABLE -->
+
+<div class="table-container shadow-sm">
+
+    <h5 class="mb-3">All Appointments</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for appointment in appointments %}
+
+                <tr>
+
+                    <td>{{ appointment.id }}</td>
+                    <td>{{ appointment.patient_name }}</td>
+                    <td>{{ appointment.doctor_name }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.reason }}</td>
+
+                    <td>
+
+                        {% if appointment.status == 'Scheduled' %}
+
+                        <span class="badge bg-success">
+                            Scheduled
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-secondary">
+                            Cancelled
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if appointment.status == 'Scheduled' %}
+
+                        <form method="POST"
+                              action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}">
+
+                            <button class="btn btn-sm btn-danger">
+                                Cancel
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        No appointments available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

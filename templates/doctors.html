@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}Doctors - MediCare{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h3>Doctor Management</h3>
+
+    <button class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#doctorModal">
+        + Add Doctor
+    </button>
+
+</div>
+
+<!-- ADD DOCTOR MODAL -->
+
+<div class="modal fade" id="doctorModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <form method="POST" action="{{ url_for('add_doctor') }}">
+
+                <div class="modal-header">
+                    <h5>Add New Doctor</h5>
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <label class="form-label">Doctor Name</label>
+                    <input type="text" name="name"
+                           class="form-control mb-3" required>
+
+                    <label class="form-label">Specialization</label>
+                    <select name="specialization"
+                            class="form-select mb-3" required>
+
+                        <option value="">Select Specialization</option>
+                        <option>Cardiologist</option>
+                        <option>Dermatologist</option>
+                        <option>Neurologist</option>
+                        <option>Orthopedic</option>
+                        <option>Pediatrician</option>
+                        <option>General Physician</option>
+                        <option>Surgeon</option>
+
+                    </select>
+
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone"
+                           class="form-control mb-3" required>
+
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email"
+                           class="form-control" required>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-success">
+                        Save Doctor
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DOCTOR TABLE -->
+
+<div class="table-container shadow-sm">
+
+    <h5 class="mb-3">Registered Doctors</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for doctor in doctors %}
+
+                <tr>
+
+                    <td>{{ doctor.id }}</td>
+                    <td>{{ doctor.name }}</td>
+                    <td>{{ doctor.specialization }}</td>
+                    <td>{{ doctor.phone }}</td>
+                    <td>{{ doctor.email }}</td>
+
+                    <td>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_doctor', doctor_id=doctor.id) }}"
+                              onsubmit="return confirm('Delete this doctor?')">
+
+                            <button class="btn btn-sm btn-danger">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="text-center text-muted">
+                        No doctors registered yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
